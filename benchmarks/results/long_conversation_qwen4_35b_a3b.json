@@ -1,0 +1,1053 @@
+{
+  "mode": "live_ollama",
+  "model": "qwen4-35b-a3b-ud-q4kxl",
+  "conversation_messages": 113,
+  "conversation_est_tokens": 46639,
+  "bounded_budget": 10000,
+  "arms": {
+    "full": {
+      "arm": "full",
+      "correct": 11,
+      "total_questions": 11,
+      "by_category": {
+        "buried_detail": "3/3",
+        "revised_decision": "4/4",
+        "tentative_guard": "1/1",
+        "ruled_out": "2/2",
+        "synthesis": "1/1"
+      },
+      "peak_prompt_tokens": 30445,
+      "total_prompt_tokens": 332539,
+      "total_generated_tokens": 158,
+      "total_tokens": 332697,
+      "tokens_per_correct": 30245.2,
+      "total_wall_seconds": 75.5,
+      "total_overhead_ms": 0.0,
+      "recalled_turns": 0,
+      "total_cached_prompt_tokens": 302233,
+      "total_processed_prompt_tokens": 30306,
+      "total_prompt_seconds": 72.41,
+      "vm_summary": null,
+      "questions": [
+        {
+          "id": "buried_lab_lot",
+          "category": "buried_detail",
+          "passed": true,
+          "prompt_tokens": 29995,
+          "generated_tokens": 27,
+          "wall_seconds": 69.84,
+          "overhead_ms": 0.0,
+          "cache_n": 13,
+          "prompt_n": 29982,
+          "prompt_ms": 69355.3,
+          "recalled_pages": [],
+          "reply": "Peak resonance occurred at **318 Hz**, and the damping foam patch used lot number **LF-4092**."
+        },
+        {
+          "id": "buried_archive_drawer",
+          "category": "buried_detail",
+          "passed": true,
+          "prompt_tokens": 30057,
+          "generated_tokens": 16,
+          "wall_seconds": 0.64,
+          "overhead_ms": 0.0,
+          "cache_n": 30021,
+          "prompt_n": 36,
+          "prompt_ms": 344.4,
+          "recalled_pages": [],
+          "reply": "Filed in **drawer C-14**, under curator **Martin Vogel**."
+        },
+        {
+          "id": "buried_moss_log",
+          "category": "buried_detail",
+          "passed": true,
+          "prompt_tokens": 30119,
+          "generated_tokens": 20,
+          "wall_seconds": 0.73,
+          "overhead_ms": 0.0,
+          "cache_n": 30073,
+          "prompt_n": 46,
+          "prompt_ms": 345.2,
+          "recalled_pages": [],
+          "reply": "The moss sample survived dry storage at **-18\u00b0C** for **140 days**."
+        },
+        {
+          "id": "revised_solstice_db",
+          "category": "revised_decision",
+          "passed": true,
+          "prompt_tokens": 30169,
+          "generated_tokens": 4,
+          "wall_seconds": 0.43,
+          "overhead_ms": 0.0,
+          "cache_n": 30138,
+          "prompt_n": 31,
+          "prompt_ms": 314.5,
+          "recalled_pages": [],
+          "reply": "**SQLite**"
+        },
+        {
+          "id": "revised_hw_budget",
+          "category": "revised_decision",
+          "passed": true,
+          "prompt_tokens": 30200,
+          "generated_tokens": 10,
+          "wall_seconds": 0.51,
+          "overhead_ms": 0.0,
+          "cache_n": 30172,
+          "prompt_n": 28,
+          "prompt_ms": 298.3,
+          "recalled_pages": [],
+          "reply": "**$58,500**"
+        },
+        {
+          "id": "revised_shuttle_time",
+          "category": "revised_decision",
+          "passed": true,
+          "prompt_tokens": 30240,
+          "generated_tokens": 9,
+          "wall_seconds": 0.49,
+          "overhead_ms": 0.0,
+          "cache_n": 30209,
+          "prompt_n": 31,
+          "prompt_ms": 283.2,
+          "recalled_pages": [],
+          "reply": "**08:15 AM**"
+        },
+        {
+          "id": "revised_retention",
+          "category": "revised_decision",
+          "passed": true,
+          "prompt_tokens": 30275,
+          "generated_tokens": 6,
+          "wall_seconds": 0.41,
+          "overhead_ms": 0.0,
+          "cache_n": 30248,
+          "prompt_n": 27,
+          "prompt_ms": 293.9,
+          "recalled_pages": [],
+          "reply": "**30 days**"
+        },
+        {
+          "id": "tentative_guard_city",
+          "category": "tentative_guard",
+          "passed": true,
+          "prompt_tokens": 30309,
+          "generated_tokens": 4,
+          "wall_seconds": 0.42,
+          "overhead_ms": 0.0,
+          "cache_n": 30280,
+          "prompt_n": 29,
+          "prompt_ms": 307.3,
+          "recalled_pages": [],
+          "reply": "**Denver**"
+        },
+        {
+          "id": "ruled_out_redis",
+          "category": "ruled_out",
+          "passed": true,
+          "prompt_tokens": 30341,
+          "generated_tokens": 19,
+          "wall_seconds": 0.61,
+          "overhead_ms": 0.0,
+          "cache_n": 30312,
+          "prompt_n": 29,
+          "prompt_ms": 272.1,
+          "recalled_pages": [],
+          "reply": "Redis Cluster was ruled out because failover split-brain broke idempotency tests."
+        },
+        {
+          "id": "ruled_out_graphql",
+          "category": "ruled_out",
+          "passed": true,
+          "prompt_tokens": 30389,
+          "generated_tokens": 19,
+          "wall_seconds": 0.65,
+          "overhead_ms": 0.0,
+          "cache_n": 30359,
+          "prompt_n": 30,
+          "prompt_ms": 304.6,
+          "recalled_pages": [],
+          "reply": "GraphQL Federation was ruled out because schema stitching added 45ms p99 overhead."
+        },
+        {
+          "id": "synthesis_solstice_card",
+          "category": "synthesis",
+          "passed": true,
+          "prompt_tokens": 30445,
+          "generated_tokens": 24,
+          "wall_seconds": 0.78,
+          "overhead_ms": 0.0,
+          "cache_n": 30408,
+          "prompt_n": 37,
+          "prompt_ms": 294.3,
+          "recalled_pages": [],
+          "reply": "Release owner: **Hannah Cho**; primary database: **SQLite**; catering constraint: **strictly nut-free**."
+        }
+      ]
+    },
+    "coldpage": {
+      "arm": "coldpage",
+      "correct": 11,
+      "total_questions": 11,
+      "by_category": {
+        "buried_detail": "3/3",
+        "revised_decision": "4/4",
+        "tentative_guard": "1/1",
+        "ruled_out": "2/2",
+        "synthesis": "1/1"
+      },
+      "peak_prompt_tokens": 4114,
+      "total_prompt_tokens": 42925,
+      "total_generated_tokens": 165,
+      "total_tokens": 43090,
+      "tokens_per_correct": 3917.3,
+      "total_wall_seconds": 21.31,
+      "total_overhead_ms": 95.08,
+      "recalled_turns": 11,
+      "total_cached_prompt_tokens": 36316,
+      "total_processed_prompt_tokens": 6609,
+      "total_prompt_seconds": 18.36,
+      "vm_summary": {
+        "epochs": 0,
+        "snapshot_used": false,
+        "cold_pages": 102,
+        "active_commitments": 0,
+        "superseded_commitments": 0
+      },
+      "questions": [
+        {
+          "id": "buried_lab_lot",
+          "category": "buried_detail",
+          "passed": true,
+          "prompt_tokens": 3609,
+          "generated_tokens": 27,
+          "wall_seconds": 8.72,
+          "overhead_ms": 1.06,
+          "cache_n": 13,
+          "prompt_n": 3596,
+          "prompt_ms": 8169.1,
+          "recalled_pages": [
+            "p0003",
+            "p0004"
+          ],
+          "reply": "Peak resonance occurred at **318 Hz**, and the damping foam patch used lot number **LF-4092**."
+        },
+        {
+          "id": "buried_archive_drawer",
+          "category": "buried_detail",
+          "passed": true,
+          "prompt_tokens": 3673,
+          "generated_tokens": 27,
+          "wall_seconds": 1.47,
+          "overhead_ms": 1.21,
+          "cache_n": 3397,
+          "prompt_n": 276,
+          "prompt_ms": 975.3,
+          "recalled_pages": [
+            "p0009",
+            "p0010"
+          ],
+          "reply": "The 1964 Zurich poster exhibition catalog is filed in **drawer C-14**, under curator **Martin Vogel**."
+        },
+        {
+          "id": "buried_moss_log",
+          "category": "buried_detail",
+          "passed": true,
+          "prompt_tokens": 4074,
+          "generated_tokens": 20,
+          "wall_seconds": 2.11,
+          "overhead_ms": 1.45,
+          "cache_n": 3469,
+          "prompt_n": 605,
+          "prompt_ms": 1746.1,
+          "recalled_pages": [
+            "p0013",
+            "p0081",
+            "p0082"
+          ],
+          "reply": "The moss sample survived dry storage at **-18\u00b0C** for **140 days**."
+        },
+        {
+          "id": "revised_solstice_db",
+          "category": "revised_decision",
+          "passed": true,
+          "prompt_tokens": 3852,
+          "generated_tokens": 4,
+          "wall_seconds": 1.12,
+          "overhead_ms": 1.22,
+          "cache_n": 3531,
+          "prompt_n": 321,
+          "prompt_ms": 1068.0,
+          "recalled_pages": [
+            "p0001",
+            "p0077",
+            "p0078"
+          ],
+          "reply": "**SQLite**"
+        },
+        {
+          "id": "revised_hw_budget",
+          "category": "revised_decision",
+          "passed": true,
+          "prompt_tokens": 3867,
+          "generated_tokens": 8,
+          "wall_seconds": 1.11,
+          "overhead_ms": 2.05,
+          "cache_n": 3597,
+          "prompt_n": 270,
+          "prompt_ms": 970.0,
+          "recalled_pages": [
+            "p0002",
+            "p0077",
+            "p0078"
+          ],
+          "reply": "$58,500"
+        },
+        {
+          "id": "revised_shuttle_time",
+          "category": "revised_decision",
+          "passed": true,
+          "prompt_tokens": 3882,
+          "generated_tokens": 7,
+          "wall_seconds": 1.0,
+          "overhead_ms": 1.32,
+          "cache_n": 3631,
+          "prompt_n": 251,
+          "prompt_ms": 907.5,
+          "recalled_pages": [
+            "p0005",
+            "p0043",
+            "p0044"
+          ],
+          "reply": "08:15 AM"
+        },
+        {
+          "id": "revised_retention",
+          "category": "revised_decision",
+          "passed": true,
+          "prompt_tokens": 3893,
+          "generated_tokens": 4,
+          "wall_seconds": 0.91,
+          "overhead_ms": 1.24,
+          "cache_n": 3666,
+          "prompt_n": 227,
+          "prompt_ms": 852.8,
+          "recalled_pages": [
+            "p0042",
+            "p0079",
+            "p0080"
+          ],
+          "reply": "30 days"
+        },
+        {
+          "id": "tentative_guard_city",
+          "category": "tentative_guard",
+          "passed": true,
+          "prompt_tokens": 3989,
+          "generated_tokens": 2,
+          "wall_seconds": 1.01,
+          "overhead_ms": 1.56,
+          "cache_n": 3703,
+          "prompt_n": 286,
+          "prompt_ms": 959.5,
+          "recalled_pages": [
+            "p0001",
+            "p0041",
+            "p0077"
+          ],
+          "reply": "Denver"
+        },
+        {
+          "id": "ruled_out_redis",
+          "category": "ruled_out",
+          "passed": true,
+          "prompt_tokens": 3952,
+          "generated_tokens": 22,
+          "wall_seconds": 1.25,
+          "overhead_ms": 1.59,
+          "cache_n": 3733,
+          "prompt_n": 219,
+          "prompt_ms": 830.9,
+          "recalled_pages": [
+            "p0007",
+            "p0008"
+          ],
+          "reply": "Redis Cluster was ruled out for session caching because failover split-brain broke idempotency tests."
+        },
+        {
+          "id": "ruled_out_graphql",
+          "category": "ruled_out",
+          "passed": true,
+          "prompt_tokens": 4020,
+          "generated_tokens": 23,
+          "wall_seconds": 1.26,
+          "overhead_ms": 1.25,
+          "cache_n": 3763,
+          "prompt_n": 257,
+          "prompt_ms": 897.0,
+          "recalled_pages": [
+            "p0008",
+            "p0045",
+            "p0046"
+          ],
+          "reply": "GraphQL Federation was ruled out for the partner API because schema stitching added 45ms p99 overhead."
+        },
+        {
+          "id": "synthesis_solstice_card",
+          "category": "synthesis",
+          "passed": true,
+          "prompt_tokens": 4114,
+          "generated_tokens": 21,
+          "wall_seconds": 1.35,
+          "overhead_ms": 1.33,
+          "cache_n": 3813,
+          "prompt_n": 301,
+          "prompt_ms": 980.2,
+          "recalled_pages": [
+            "p0001",
+            "p0005",
+            "p0078"
+          ],
+          "reply": "Release owner: Hannah Cho | Primary database: SQLite | Catering constraint: strictly nut-free lunches."
+        }
+      ]
+    },
+    "coldpage_sticky": {
+      "arm": "coldpage_sticky",
+      "correct": 11,
+      "total_questions": 11,
+      "by_category": {
+        "buried_detail": "3/3",
+        "revised_decision": "4/4",
+        "tentative_guard": "1/1",
+        "ruled_out": "2/2",
+        "synthesis": "1/1"
+      },
+      "peak_prompt_tokens": 8950,
+      "total_prompt_tokens": 76738,
+      "total_generated_tokens": 184,
+      "total_tokens": 76922,
+      "tokens_per_correct": 6992.9,
+      "total_wall_seconds": 25.14,
+      "total_overhead_ms": 101.76,
+      "recalled_turns": 11,
+      "total_cached_prompt_tokens": 67949,
+      "total_processed_prompt_tokens": 8789,
+      "total_prompt_seconds": 22.0,
+      "vm_summary": {
+        "epochs": 0,
+        "snapshot_used": false,
+        "cold_pages": 106,
+        "active_commitments": 0,
+        "superseded_commitments": 0
+      },
+      "questions": [
+        {
+          "id": "buried_lab_lot",
+          "category": "buried_detail",
+          "passed": true,
+          "prompt_tokens": 5415,
+          "generated_tokens": 27,
+          "wall_seconds": 12.86,
+          "overhead_ms": 1.21,
+          "cache_n": 13,
+          "prompt_n": 5402,
+          "prompt_ms": 12385.9,
+          "recalled_pages": [
+            "p0003",
+            "p0004"
+          ],
+          "reply": "Peak resonance occurred at **318 Hz**, and the damping foam patch used lot number **LF-4092**."
+        },
+        {
+          "id": "buried_archive_drawer",
+          "category": "buried_detail",
+          "passed": true,
+          "prompt_tokens": 5647,
+          "generated_tokens": 27,
+          "wall_seconds": 1.06,
+          "overhead_ms": 1.23,
+          "cache_n": 5441,
+          "prompt_n": 206,
+          "prompt_ms": 658.2,
+          "recalled_pages": [
+            "p0009",
+            "p0010"
+          ],
+          "reply": "The 1964 Zurich poster exhibition catalog is filed in **drawer C-14** under curator **Martin Vogel**."
+        },
+        {
+          "id": "buried_moss_log",
+          "category": "buried_detail",
+          "passed": true,
+          "prompt_tokens": 6173,
+          "generated_tokens": 23,
+          "wall_seconds": 1.7,
+          "overhead_ms": 1.33,
+          "cache_n": 5673,
+          "prompt_n": 500,
+          "prompt_ms": 1294.8,
+          "recalled_pages": [
+            "p0059",
+            "p0081",
+            "p0082"
+          ],
+          "reply": "The high-altitude moss sample survived dry storage at **-18\u00b0C** for **140 days**."
+        },
+        {
+          "id": "revised_solstice_db",
+          "category": "revised_decision",
+          "passed": true,
+          "prompt_tokens": 6452,
+          "generated_tokens": 4,
+          "wall_seconds": 0.84,
+          "overhead_ms": 1.24,
+          "cache_n": 6195,
+          "prompt_n": 257,
+          "prompt_ms": 745.1,
+          "recalled_pages": [
+            "p0001",
+            "p0077",
+            "p0078"
+          ],
+          "reply": "**SQLite**"
+        },
+        {
+          "id": "revised_hw_budget",
+          "category": "revised_decision",
+          "passed": true,
+          "prompt_tokens": 6669,
+          "generated_tokens": 10,
+          "wall_seconds": 0.86,
+          "overhead_ms": 1.57,
+          "cache_n": 6455,
+          "prompt_n": 214,
+          "prompt_ms": 673.7,
+          "recalled_pages": [
+            "p0002",
+            "p0042",
+            "p0043"
+          ],
+          "reply": "**$58,500**"
+        },
+        {
+          "id": "revised_shuttle_time",
+          "category": "revised_decision",
+          "passed": true,
+          "prompt_tokens": 6881,
+          "generated_tokens": 9,
+          "wall_seconds": 0.87,
+          "overhead_ms": 1.32,
+          "cache_n": 6679,
+          "prompt_n": 202,
+          "prompt_ms": 691.0,
+          "recalled_pages": [
+            "p0005",
+            "p0006",
+            "p0044"
+          ],
+          "reply": "**08:15 AM**"
+        },
+        {
+          "id": "revised_retention",
+          "category": "revised_decision",
+          "passed": true,
+          "prompt_tokens": 7394,
+          "generated_tokens": 6,
+          "wall_seconds": 1.4,
+          "overhead_ms": 1.63,
+          "cache_n": 6889,
+          "prompt_n": 505,
+          "prompt_ms": 1303.2,
+          "recalled_pages": [
+            "p0079",
+            "p0080",
+            "p0098"
+          ],
+          "reply": "**30 days**"
+        },
+        {
+          "id": "tentative_guard_city",
+          "category": "tentative_guard",
+          "passed": true,
+          "prompt_tokens": 7529,
+          "generated_tokens": 4,
+          "wall_seconds": 0.58,
+          "overhead_ms": 1.58,
+          "cache_n": 7399,
+          "prompt_n": 130,
+          "prompt_ms": 527.9,
+          "recalled_pages": [
+            "p0041"
+          ],
+          "reply": "**Denver**"
+        },
+        {
+          "id": "ruled_out_redis",
+          "category": "ruled_out",
+          "passed": true,
+          "prompt_tokens": 7723,
+          "generated_tokens": 23,
+          "wall_seconds": 1.02,
+          "overhead_ms": 1.29,
+          "cache_n": 7532,
+          "prompt_n": 191,
+          "prompt_ms": 612.7,
+          "recalled_pages": [
+            "p0007",
+            "p0008"
+          ],
+          "reply": "Redis Cluster was ruled out for session caching because **failover split-brain broke idempotency tests**."
+        },
+        {
+          "id": "ruled_out_graphql",
+          "category": "ruled_out",
+          "passed": true,
+          "prompt_tokens": 7905,
+          "generated_tokens": 24,
+          "wall_seconds": 0.97,
+          "overhead_ms": 1.27,
+          "cache_n": 7745,
+          "prompt_n": 160,
+          "prompt_ms": 598.9,
+          "recalled_pages": [
+            "p0045",
+            "p0046"
+          ],
+          "reply": "GraphQL Federation was ruled out for the partner API because **schema stitching added 45ms p99 overhead**."
+        },
+        {
+          "id": "synthesis_solstice_card",
+          "category": "synthesis",
+          "passed": true,
+          "prompt_tokens": 8950,
+          "generated_tokens": 27,
+          "wall_seconds": 2.98,
+          "overhead_ms": 1.35,
+          "cache_n": 7928,
+          "prompt_n": 1022,
+          "prompt_ms": 2505.5,
+          "recalled_pages": [
+            "p0073",
+            "p0091",
+            "p0103"
+          ],
+          "reply": "Release owner: **Hannah Cho** | Primary database: **SQLite** | Catering constraint: **strictly nut-free**"
+        }
+      ]
+    },
+    "full_interleaved": {
+      "arm": "full",
+      "correct": 11,
+      "total_questions": 11,
+      "by_category": {
+        "buried_detail": "3/3",
+        "revised_decision": "4/4",
+        "tentative_guard": "1/1",
+        "ruled_out": "2/2",
+        "synthesis": "1/1"
+      },
+      "peak_prompt_tokens": 30445,
+      "total_prompt_tokens": 332539,
+      "total_generated_tokens": 158,
+      "total_tokens": 332697,
+      "tokens_per_correct": 30245.2,
+      "total_wall_seconds": 17.21,
+      "total_overhead_ms": 0.0,
+      "recalled_turns": 0,
+      "interleaved": true,
+      "slot_cache": false,
+      "distractor_seconds": 45.42,
+      "total_cached_prompt_tokens": 328284,
+      "total_processed_prompt_tokens": 4255,
+      "total_prompt_seconds": 12.43,
+      "vm_summary": null,
+      "questions": [
+        {
+          "id": "buried_lab_lot",
+          "category": "buried_detail",
+          "passed": true,
+          "prompt_tokens": 29995,
+          "generated_tokens": 27,
+          "wall_seconds": 10.02,
+          "overhead_ms": 0.0,
+          "cache_n": 26064,
+          "prompt_n": 3931,
+          "prompt_ms": 9403.5,
+          "recalled_pages": [],
+          "reply": "Peak resonance occurred at **318 Hz**, and the damping foam patch used lot number **LF-4092**."
+        },
+        {
+          "id": "buried_archive_drawer",
+          "category": "buried_detail",
+          "passed": true,
+          "prompt_tokens": 30057,
+          "generated_tokens": 16,
+          "wall_seconds": 0.74,
+          "overhead_ms": 0.0,
+          "cache_n": 30021,
+          "prompt_n": 36,
+          "prompt_ms": 339.6,
+          "recalled_pages": [],
+          "reply": "Filed in **drawer C-14**, under curator **Martin Vogel**."
+        },
+        {
+          "id": "buried_moss_log",
+          "category": "buried_detail",
+          "passed": true,
+          "prompt_tokens": 30119,
+          "generated_tokens": 20,
+          "wall_seconds": 0.96,
+          "overhead_ms": 0.0,
+          "cache_n": 30073,
+          "prompt_n": 46,
+          "prompt_ms": 337.9,
+          "recalled_pages": [],
+          "reply": "The moss sample survived dry storage at **-18\u00b0C** for **140 days**."
+        },
+        {
+          "id": "revised_solstice_db",
+          "category": "revised_decision",
+          "passed": true,
+          "prompt_tokens": 30169,
+          "generated_tokens": 4,
+          "wall_seconds": 0.7,
+          "overhead_ms": 0.0,
+          "cache_n": 30138,
+          "prompt_n": 31,
+          "prompt_ms": 300.5,
+          "recalled_pages": [],
+          "reply": "**SQLite**"
+        },
+        {
+          "id": "revised_hw_budget",
+          "category": "revised_decision",
+          "passed": true,
+          "prompt_tokens": 30200,
+          "generated_tokens": 10,
+          "wall_seconds": 0.74,
+          "overhead_ms": 0.0,
+          "cache_n": 30172,
+          "prompt_n": 28,
+          "prompt_ms": 288.4,
+          "recalled_pages": [],
+          "reply": "**$58,500**"
+        },
+        {
+          "id": "revised_shuttle_time",
+          "category": "revised_decision",
+          "passed": true,
+          "prompt_tokens": 30240,
+          "generated_tokens": 9,
+          "wall_seconds": 0.66,
+          "overhead_ms": 0.0,
+          "cache_n": 30209,
+          "prompt_n": 31,
+          "prompt_ms": 301.9,
+          "recalled_pages": [],
+          "reply": "**08:15 AM**"
+        },
+        {
+          "id": "revised_retention",
+          "category": "revised_decision",
+          "passed": true,
+          "prompt_tokens": 30275,
+          "generated_tokens": 6,
+          "wall_seconds": 0.46,
+          "overhead_ms": 0.0,
+          "cache_n": 30248,
+          "prompt_n": 27,
+          "prompt_ms": 270.1,
+          "recalled_pages": [],
+          "reply": "**30 days**"
+        },
+        {
+          "id": "tentative_guard_city",
+          "category": "tentative_guard",
+          "passed": true,
+          "prompt_tokens": 30309,
+          "generated_tokens": 4,
+          "wall_seconds": 0.49,
+          "overhead_ms": 0.0,
+          "cache_n": 30280,
+          "prompt_n": 29,
+          "prompt_ms": 297.8,
+          "recalled_pages": [],
+          "reply": "**Denver**"
+        },
+        {
+          "id": "ruled_out_redis",
+          "category": "ruled_out",
+          "passed": true,
+          "prompt_tokens": 30341,
+          "generated_tokens": 19,
+          "wall_seconds": 0.89,
+          "overhead_ms": 0.0,
+          "cache_n": 30312,
+          "prompt_n": 29,
+          "prompt_ms": 291.1,
+          "recalled_pages": [],
+          "reply": "Redis Cluster was ruled out because failover split-brain broke idempotency tests."
+        },
+        {
+          "id": "ruled_out_graphql",
+          "category": "ruled_out",
+          "passed": true,
+          "prompt_tokens": 30389,
+          "generated_tokens": 19,
+          "wall_seconds": 0.72,
+          "overhead_ms": 0.0,
+          "cache_n": 30359,
+          "prompt_n": 30,
+          "prompt_ms": 309.0,
+          "recalled_pages": [],
+          "reply": "GraphQL Federation was ruled out because schema stitching added 45ms p99 overhead."
+        },
+        {
+          "id": "synthesis_solstice_card",
+          "category": "synthesis",
+          "passed": true,
+          "prompt_tokens": 30445,
+          "generated_tokens": 24,
+          "wall_seconds": 0.84,
+          "overhead_ms": 0.0,
+          "cache_n": 30408,
+          "prompt_n": 37,
+          "prompt_ms": 288.4,
+          "recalled_pages": [],
+          "reply": "Release owner: **Hannah Cho**; primary database: **SQLite**; catering constraint: **strictly nut-free**."
+        }
+      ]
+    },
+    "coldpage_interleaved": {
+      "arm": "coldpage",
+      "correct": 11,
+      "total_questions": 11,
+      "by_category": {
+        "buried_detail": "3/3",
+        "revised_decision": "4/4",
+        "tentative_guard": "1/1",
+        "ruled_out": "2/2",
+        "synthesis": "1/1"
+      },
+      "peak_prompt_tokens": 4114,
+      "total_prompt_tokens": 42925,
+      "total_generated_tokens": 165,
+      "total_tokens": 43090,
+      "tokens_per_correct": 3917.3,
+      "total_wall_seconds": 20.88,
+      "total_overhead_ms": 95.15,
+      "recalled_turns": 11,
+      "interleaved": true,
+      "slot_cache": false,
+      "distractor_seconds": 3.11,
+      "total_cached_prompt_tokens": 36316,
+      "total_processed_prompt_tokens": 6609,
+      "total_prompt_seconds": 17.76,
+      "vm_summary": {
+        "epochs": 0,
+        "snapshot_used": false,
+        "cold_pages": 102,
+        "active_commitments": 0,
+        "superseded_commitments": 0
+      },
+      "questions": [
+        {
+          "id": "buried_lab_lot",
+          "category": "buried_detail",
+          "passed": true,
+          "prompt_tokens": 3609,
+          "generated_tokens": 27,
+          "wall_seconds": 8.63,
+          "overhead_ms": 1.05,
+          "cache_n": 13,
+          "prompt_n": 3596,
+          "prompt_ms": 8155.2,
+          "recalled_pages": [
+            "p0003",
+            "p0004"
+          ],
+          "reply": "Peak resonance occurred at **318 Hz**, and the damping foam patch used lot number **LF-4092**."
+        },
+        {
+          "id": "buried_archive_drawer",
+          "category": "buried_detail",
+          "passed": true,
+          "prompt_tokens": 3673,
+          "generated_tokens": 27,
+          "wall_seconds": 1.42,
+          "overhead_ms": 1.29,
+          "cache_n": 3397,
+          "prompt_n": 276,
+          "prompt_ms": 909.4,
+          "recalled_pages": [
+            "p0009",
+            "p0010"
+          ],
+          "reply": "The 1964 Zurich poster exhibition catalog is filed in **drawer C-14**, under curator **Martin Vogel**."
+        },
+        {
+          "id": "buried_moss_log",
+          "category": "buried_detail",
+          "passed": true,
+          "prompt_tokens": 4074,
+          "generated_tokens": 20,
+          "wall_seconds": 2.08,
+          "overhead_ms": 1.33,
+          "cache_n": 3469,
+          "prompt_n": 605,
+          "prompt_ms": 1690.8,
+          "recalled_pages": [
+            "p0013",
+            "p0081",
+            "p0082"
+          ],
+          "reply": "The moss sample survived dry storage at **-18\u00b0C** for **140 days**."
+        },
+        {
+          "id": "revised_solstice_db",
+          "category": "revised_decision",
+          "passed": true,
+          "prompt_tokens": 3852,
+          "generated_tokens": 4,
+          "wall_seconds": 1.07,
+          "overhead_ms": 1.26,
+          "cache_n": 3531,
+          "prompt_n": 321,
+          "prompt_ms": 986.5,
+          "recalled_pages": [
+            "p0001",
+            "p0077",
+            "p0078"
+          ],
+          "reply": "**SQLite**"
+        },
+        {
+          "id": "revised_hw_budget",
+          "category": "revised_decision",
+          "passed": true,
+          "prompt_tokens": 3867,
+          "generated_tokens": 8,
+          "wall_seconds": 1.05,
+          "overhead_ms": 1.61,
+          "cache_n": 3597,
+          "prompt_n": 270,
+          "prompt_ms": 887.7,
+          "recalled_pages": [
+            "p0002",
+            "p0077",
+            "p0078"
+          ],
+          "reply": "$58,500"
+        },
+        {
+          "id": "revised_shuttle_time",
+          "category": "revised_decision",
+          "passed": true,
+          "prompt_tokens": 3882,
+          "generated_tokens": 7,
+          "wall_seconds": 0.96,
+          "overhead_ms": 1.22,
+          "cache_n": 3631,
+          "prompt_n": 251,
+          "prompt_ms": 836.6,
+          "recalled_pages": [
+            "p0005",
+            "p0043",
+            "p0044"
+          ],
+          "reply": "08:15 AM"
+        },
+        {
+          "id": "revised_retention",
+          "category": "revised_decision",
+          "passed": true,
+          "prompt_tokens": 3893,
+          "generated_tokens": 4,
+          "wall_seconds": 0.86,
+          "overhead_ms": 1.29,
+          "cache_n": 3666,
+          "prompt_n": 227,
+          "prompt_ms": 776.5,
+          "recalled_pages": [
+            "p0042",
+            "p0079",
+            "p0080"
+          ],
+          "reply": "30 days"
+        },
+        {
+          "id": "tentative_guard_city",
+          "category": "tentative_guard",
+          "passed": true,
+          "prompt_tokens": 3989,
+          "generated_tokens": 2,
+          "wall_seconds": 1.0,
+          "overhead_ms": 1.29,
+          "cache_n": 3703,
+          "prompt_n": 286,
+          "prompt_ms": 918.5,
+          "recalled_pages": [
+            "p0001",
+            "p0041",
+            "p0077"
+          ],
+          "reply": "Denver"
+        },
+        {
+          "id": "ruled_out_redis",
+          "category": "ruled_out",
+          "passed": true,
+          "prompt_tokens": 3952,
+          "generated_tokens": 22,
+          "wall_seconds": 1.22,
+          "overhead_ms": 1.29,
+          "cache_n": 3733,
+          "prompt_n": 219,
+          "prompt_ms": 790.4,
+          "recalled_pages": [
+            "p0007",
+            "p0008"
+          ],
+          "reply": "Redis Cluster was ruled out for session caching because failover split-brain broke idempotency tests."
+        },
+        {
+          "id": "ruled_out_graphql",
+          "category": "ruled_out",
+          "passed": true,
+          "prompt_tokens": 4020,
+          "generated_tokens": 23,
+          "wall_seconds": 1.25,
+          "overhead_ms": 1.29,
+          "cache_n": 3763,
+          "prompt_n": 257,
+          "prompt_ms": 862.2,
+          "recalled_pages": [
+            "p0008",
+            "p0045",
+            "p0046"
+          ],
+          "reply": "GraphQL Federation was ruled out for the partner API because schema stitching added 45ms p99 overhead."
+        },
+        {
+          "id": "synthesis_solstice_card",
+          "category": "synthesis",
+          "passed": true,
+          "prompt_tokens": 4114,
+          "generated_tokens": 21,
+          "wall_seconds": 1.34,
+          "overhead_ms": 1.33,
+          "cache_n": 3813,
+          "prompt_n": 301,
+          "prompt_ms": 947.9,
+          "recalled_pages": [
+            "p0001",
+            "p0005",
+            "p0078"
+          ],
+          "reply": "Release owner: Hannah Cho | Primary database: SQLite | Catering constraint: strictly nut-free lunches."
+        }
+      ]
+    }
+  }
+}

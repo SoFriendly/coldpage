@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "coldpage"
+version = "0.1.0"
+description = "Drop-in, zero-ML, KV-prefix-stable context paging proxy and AST code outliner for local LLMs"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+keywords = ["llm", "ollama", "proxy", "context", "kv-cache", "paging", "mcp", "tree-sitter"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+  "mcp>=1.13,<2",
+  "tree-sitter>=0.25,<0.26",
+  "tree-sitter-javascript>=0.25,<0.26",
+  "tree-sitter-typescript>=0.23,<0.24",
+]
+
+[project.optional-dependencies]
+tokens = ["tokenizers>=0.21,<1"]
+# Benchmark helpers only (benchmarks/weight_paging reads GGUF tensor layouts).
+bench = ["gguf>=0.17"]
+
+[project.scripts]
+coldpage = "coldpage.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/coldpage"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/skills", "/tests", "/README.md", "/LICENSE", "/pyproject.toml"]

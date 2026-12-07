@@ -1,0 +1,391 @@
+{
+  "mode": "live_ollama",
+  "model": "inkling-cu:latest",
+  "conversation_messages": 113,
+  "conversation_est_tokens": 46639,
+  "bounded_budget": 10000,
+  "arms": {
+    "paged_rag": {
+      "arm": "paged_rag",
+      "correct": 11,
+      "total_questions": 11,
+      "by_category": {
+        "buried_detail": "3/3",
+        "revised_decision": "4/4",
+        "tentative_guard": "1/1",
+        "ruled_out": "2/2",
+        "synthesis": "1/1"
+      },
+      "peak_prompt_tokens": 4283,
+      "total_prompt_tokens": 44760,
+      "total_generated_tokens": 980,
+      "total_tokens": 45740,
+      "tokens_per_correct": 4158.2,
+      "total_wall_seconds": 42.86,
+      "total_overhead_ms": 120.96,
+      "recalled_turns": 11,
+      "vm_summary": {
+        "epochs": 0,
+        "snapshot_used": false,
+        "cold_pages": 102,
+        "active_commitments": 0,
+        "superseded_commitments": 0
+      },
+      "questions": [
+        {
+          "id": "buried_lab_lot",
+          "category": "buried_detail",
+          "passed": true,
+          "prompt_tokens": 3820,
+          "generated_tokens": 81,
+          "wall_seconds": 5.85,
+          "overhead_ms": 1.08,
+          "recalled_pages": [
+            "p0003",
+            "p0004"
+          ],
+          "reply": "Peak resonance: 318 Hz; damping foam lot number: LF-4092."
+        },
+        {
+          "id": "buried_archive_drawer",
+          "category": "buried_detail",
+          "passed": true,
+          "prompt_tokens": 3880,
+          "generated_tokens": 94,
+          "wall_seconds": 5.79,
+          "overhead_ms": 4.05,
+          "recalled_pages": [
+            "p0009",
+            "p0010"
+          ],
+          "reply": "Filed in drawer C-14; curator Martin Vogel."
+        },
+        {
+          "id": "buried_moss_log",
+          "category": "buried_detail",
+          "passed": true,
+          "prompt_tokens": 4283,
+          "generated_tokens": 100,
+          "wall_seconds": 7.08,
+          "overhead_ms": 3.19,
+          "recalled_pages": [
+            "p0013",
+            "p0081",
+            "p0082"
+          ],
+          "reply": "-18\u00b0C for 140 days."
+        },
+        {
+          "id": "revised_solstice_db",
+          "category": "revised_decision",
+          "passed": true,
+          "prompt_tokens": 4021,
+          "generated_tokens": 58,
+          "wall_seconds": 5.63,
+          "overhead_ms": 4.68,
+          "recalled_pages": [
+            "p0001",
+            "p0077",
+            "p0078"
+          ],
+          "reply": "SQLite"
+        },
+        {
+          "id": "revised_hw_budget",
+          "category": "revised_decision",
+          "passed": true,
+          "prompt_tokens": 4029,
+          "generated_tokens": 59,
+          "wall_seconds": 5.84,
+          "overhead_ms": 3.81,
+          "recalled_pages": [
+            "p0002",
+            "p0077",
+            "p0078"
+          ],
+          "reply": "$58,500"
+        },
+        {
+          "id": "revised_shuttle_time",
+          "category": "revised_decision",
+          "passed": true,
+          "prompt_tokens": 4048,
+          "generated_tokens": 59,
+          "wall_seconds": 1.49,
+          "overhead_ms": 5.0,
+          "recalled_pages": [
+            "p0005",
+            "p0043",
+            "p0044"
+          ],
+          "reply": "08:15 AM"
+        },
+        {
+          "id": "revised_retention",
+          "category": "revised_decision",
+          "passed": true,
+          "prompt_tokens": 4046,
+          "generated_tokens": 69,
+          "wall_seconds": 1.62,
+          "overhead_ms": 1.35,
+          "recalled_pages": [
+            "p0042",
+            "p0079",
+            "p0080"
+          ],
+          "reply": "30 days"
+        },
+        {
+          "id": "tentative_guard_city",
+          "category": "tentative_guard",
+          "passed": true,
+          "prompt_tokens": 4140,
+          "generated_tokens": 136,
+          "wall_seconds": 2.9,
+          "overhead_ms": 4.52,
+          "recalled_pages": [
+            "p0001",
+            "p0041",
+            "p0077"
+          ],
+          "reply": "Denver"
+        },
+        {
+          "id": "ruled_out_redis",
+          "category": "ruled_out",
+          "passed": true,
+          "prompt_tokens": 4101,
+          "generated_tokens": 81,
+          "wall_seconds": 1.61,
+          "overhead_ms": 3.71,
+          "recalled_pages": [
+            "p0007",
+            "p0008"
+          ],
+          "reply": "Because failover split-brain broke idempotency tests."
+        },
+        {
+          "id": "ruled_out_graphql",
+          "category": "ruled_out",
+          "passed": true,
+          "prompt_tokens": 4156,
+          "generated_tokens": 89,
+          "wall_seconds": 1.77,
+          "overhead_ms": 4.42,
+          "recalled_pages": [
+            "p0008",
+            "p0045",
+            "p0046"
+          ],
+          "reply": "Schema stitching added 45ms p99 overhead."
+        },
+        {
+          "id": "synthesis_solstice_card",
+          "category": "synthesis",
+          "passed": true,
+          "prompt_tokens": 4236,
+          "generated_tokens": 154,
+          "wall_seconds": 3.28,
+          "overhead_ms": 3.61,
+          "recalled_pages": [
+            "p0001",
+            "p0005",
+            "p0078"
+          ],
+          "reply": "Hannah Cho; SQLite; strictly nut-free lunches."
+        }
+      ]
+    },
+    "frontier_vm": {
+      "arm": "frontier_vm",
+      "correct": 11,
+      "total_questions": 11,
+      "by_category": {
+        "buried_detail": "3/3",
+        "revised_decision": "4/4",
+        "tentative_guard": "1/1",
+        "ruled_out": "2/2",
+        "synthesis": "1/1"
+      },
+      "peak_prompt_tokens": 6588,
+      "total_prompt_tokens": 70190,
+      "total_generated_tokens": 965,
+      "total_tokens": 71155,
+      "tokens_per_correct": 6468.6,
+      "total_wall_seconds": 69.15,
+      "total_overhead_ms": 143.9,
+      "recalled_turns": 11,
+      "vm_summary": {
+        "epochs": 8,
+        "snapshot_used": false,
+        "cold_pages": 98,
+        "active_commitments": 15,
+        "superseded_commitments": 3
+      },
+      "questions": [
+        {
+          "id": "buried_lab_lot",
+          "category": "buried_detail",
+          "passed": true,
+          "prompt_tokens": 6124,
+          "generated_tokens": 151,
+          "wall_seconds": 17.58,
+          "overhead_ms": 1.19,
+          "recalled_pages": [
+            "p0003",
+            "p0004"
+          ],
+          "reply": "Peak resonance: 318 Hz; damping foam lot number: LF-4092."
+        },
+        {
+          "id": "buried_archive_drawer",
+          "category": "buried_detail",
+          "passed": true,
+          "prompt_tokens": 6184,
+          "generated_tokens": 136,
+          "wall_seconds": 8.1,
+          "overhead_ms": 3.14,
+          "recalled_pages": [
+            "p0009",
+            "p0010"
+          ],
+          "reply": "Filed in drawer C-14, under curator Martin Vogel."
+        },
+        {
+          "id": "buried_moss_log",
+          "category": "buried_detail",
+          "passed": true,
+          "prompt_tokens": 6588,
+          "generated_tokens": 73,
+          "wall_seconds": 7.75,
+          "overhead_ms": 4.66,
+          "recalled_pages": [
+            "p0013",
+            "p0081",
+            "p0082"
+          ],
+          "reply": "-18C for 140 days."
+        },
+        {
+          "id": "revised_solstice_db",
+          "category": "revised_decision",
+          "passed": true,
+          "prompt_tokens": 6325,
+          "generated_tokens": 64,
+          "wall_seconds": 7.22,
+          "overhead_ms": 4.5,
+          "recalled_pages": [
+            "p0001",
+            "p0077",
+            "p0078"
+          ],
+          "reply": "SQLite"
+        },
+        {
+          "id": "revised_hw_budget",
+          "category": "revised_decision",
+          "passed": true,
+          "prompt_tokens": 6333,
+          "generated_tokens": 52,
+          "wall_seconds": 6.64,
+          "overhead_ms": 5.08,
+          "recalled_pages": [
+            "p0002",
+            "p0077",
+            "p0078"
+          ],
+          "reply": "$58,500"
+        },
+        {
+          "id": "revised_shuttle_time",
+          "category": "revised_decision",
+          "passed": true,
+          "prompt_tokens": 6394,
+          "generated_tokens": 58,
+          "wall_seconds": 7.07,
+          "overhead_ms": 3.95,
+          "recalled_pages": [
+            "p0005",
+            "p0043",
+            "p0044"
+          ],
+          "reply": "08:15 AM"
+        },
+        {
+          "id": "revised_retention",
+          "category": "revised_decision",
+          "passed": true,
+          "prompt_tokens": 6350,
+          "generated_tokens": 73,
+          "wall_seconds": 2.56,
+          "overhead_ms": 4.71,
+          "recalled_pages": [
+            "p0042",
+            "p0079",
+            "p0080"
+          ],
+          "reply": "30 days"
+        },
+        {
+          "id": "tentative_guard_city",
+          "category": "tentative_guard",
+          "passed": true,
+          "prompt_tokens": 6444,
+          "generated_tokens": 54,
+          "wall_seconds": 2.58,
+          "overhead_ms": 2.42,
+          "recalled_pages": [
+            "p0001",
+            "p0041",
+            "p0077"
+          ],
+          "reply": "Denver"
+        },
+        {
+          "id": "ruled_out_redis",
+          "category": "ruled_out",
+          "passed": true,
+          "prompt_tokens": 6405,
+          "generated_tokens": 101,
+          "wall_seconds": 3.08,
+          "overhead_ms": 4.72,
+          "recalled_pages": [
+            "p0007",
+            "p0008"
+          ],
+          "reply": "Because failover split-brain broke idempotency tests."
+        },
+        {
+          "id": "ruled_out_graphql",
+          "category": "ruled_out",
+          "passed": true,
+          "prompt_tokens": 6460,
+          "generated_tokens": 91,
+          "wall_seconds": 2.75,
+          "overhead_ms": 4.86,
+          "recalled_pages": [
+            "p0008",
+            "p0045",
+            "p0046"
+          ],
+          "reply": "Because schema stitching added 45ms p99 overhead."
+        },
+        {
+          "id": "synthesis_solstice_card",
+          "category": "synthesis",
+          "passed": true,
+          "prompt_tokens": 6583,
+          "generated_tokens": 112,
+          "wall_seconds": 3.83,
+          "overhead_ms": 4.15,
+          "recalled_pages": [
+            "p0001",
+            "p0005",
+            "p0078"
+          ],
+          "reply": "Hannah Cho; SQLite; all lunches strictly nut-free."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+ "benchmark": "slot_cache_restart",
+ "model": "Qwen4-35B-A3B UD-Q4_K_XL",
+ "server": "llama-server b12977, MTP n-max 2, -c 65536",
+ "machine": "Apple M4 Pro 48 GB",
+ "script": "benchmarks/slot_cache/restart.py",
+ "with_slot_cache": {
+  "restore": true,
+  "A_q1": {
+   "reply": "Peak resonance occurred at 318 Hz, and the damping foam patch used lot number LF",
+   "prompt_tokens": 29995,
+   "cache_n": 0,
+   "prompt_n": 29995,
+   "prompt_s": 70.56
+  },
+  "D": {
+   "reply": "V03",
+   "prompt_tokens": 18428,
+   "cache_n": 0,
+   "prompt_n": 18428,
+   "prompt_s": 43.52
+  },
+  "saved_files_mb": [
+   1420.2
+  ],
+  "restart_s": 2.0,
+  "A_q2_after_restart": {
+   "reply": "The 1964 Zurich poster exhibition catalog is filed in drawer C-14 under curator ",
+   "prompt_tokens": 30050,
+   "cache_n": 29991,
+   "prompt_n": 59,
+   "prompt_s": 0.5,
+   "request_s": 0.93
+  },
+  "slot_cache": {
+   "saves": 1,
+   "restores": 1,
+   "save_ms": 310.9,
+   "restore_ms": 223.1,
+   "errors": 0,
+   "stale_skips": 1,
+   "conversations_saved": 1,
+   "current": "coldpage-be03a198cdd70d54.bin"
+  }
+ },
+ "without_slot_cache": {
+  "restore": false,
+  "A_q1": {
+   "reply": "Peak resonance occurred at 318 Hz, and the damping foam patch used lot number LF",
+   "prompt_tokens": 29995,
+   "cache_n": 0,
+   "prompt_n": 29995,
+   "prompt_s": 70.86
+  },
+  "D": {
+   "reply": "V03",
+   "prompt_tokens": 18428,
+   "cache_n": 0,
+   "prompt_n": 18428,
+   "prompt_s": 42.46
+  },
+  "saved_files_mb": [],
+  "restart_s": 2.0,
+  "A_q2_after_restart": {
+   "reply": "The 1964 Zurich poster exhibition catalog is filed in drawer C-14 under curator ",
+   "prompt_tokens": 30050,
+   "cache_n": 0,
+   "prompt_n": 30050,
+   "prompt_s": 70.25,
+   "request_s": 70.7
+  }
+ }
+}
