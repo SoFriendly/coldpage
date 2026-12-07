@@ -310,7 +310,11 @@ def main():
                     while True:
                         time.sleep(2.0)
                         if _snapshot_mtimes() != baseline:
-                            print("coldpage proxy: source change detected, reloading...", file=sys.stderr, flush=True)
+                            print(
+                                "coldpage proxy: source change detected; finishing in-flight requests, then reloading...",
+                                file=sys.stderr,
+                                flush=True,
+                            )
                             httpd.shutdown()
                             return
 

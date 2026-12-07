@@ -27,7 +27,7 @@ Every token a local model has to read costs time, and on most models memory too.
 - **Sliding window + naive RAG:** Recovers old facts, but still shifts the front of the window every turn (re-prefilling from scratch) and sends ~15%–30% more tokens.
 - **LLM summarization / auxiliary memory stacks:** Either stall a local model for minutes writing summaries that blur exact numbers and paths, or ask you to run an embedding model, vector DB and agent framework just to chat with a local model.
 
-Coldpage takes the boring route: **pure Python, sub-millisecond BM25 + entity matching, batched evictions, and AST code outlining.**
+Coldpage uses pure Python: BM25 + entity matching, batched evictions, and AST code outlining.
 
 How much this matters depends on the model. On small dense models with short windows, context is the main memory cost and the window is a hard wall. On large hybrid models such as Qwen4, which keep context memory small and stay fast once warm, the gain is cold-start time: a single long conversation kept warm in one server is cheaper with the full history ([section 5](#5-qwen4-35b-a3b-on-llamacpp-hybrid-attention-1m-token-window)).
 
@@ -92,7 +92,7 @@ Common flags:
 - `--mode compact` — stateless 3-stage compactor instead of per-session cold-page storage.
 - `--tokenizer /path/to/tokenizer.json` — exact token counting (`coldpage[tokens]`).
 - `--log /path/to/events.jsonl` — log per-request compaction telemetry.
-- `--watch` — exit cleanly when source `.py` files change (for `launchd`/`systemd` auto-reload).
+- `--watch` — exit when Coldpage's source `.py` files change, after in-flight requests finish, so `launchd`/`systemd` restarts it on the new code. Don't use it for a proxy that runs from a working tree you're editing: every save restarts the proxy, and requests that arrive during the restart fail.
 - `--slot-cache DIR` — llama-server upstream only: save each conversation's model state to disk when another conversation takes the slot, and restore it when the conversation comes back, including after a llama-server restart. See [Large models on llama-server](#large-models-on-llama-server).
 - `--slot-cache-max-gb N` (default 16), `--slot-cache-archive DIR`, `--slot-cache-archive-max-gb N` (default 200) — size cap for saved states, and a slower, larger directory that older states move to instead of being deleted.
 - `--zone2-thinking last|drop|keep` — which reasoning text stays in the working window (default `last`; `drop` for `--preset hybrid`).
@@ -117,6 +117,24 @@ coldpage proxy --preset agent --upstream http://127.0.0.1:8091 --port 11435 \
 - `--spec-type draft-mtp --spec-draft-n-max 2` turns on the multi-token-prediction head built into the GGUF (about +30% decode on an M4 Pro, below).
 - Keep llama-server's KV cache at the default f16: quantized KV caches lose Qwen4's sparse-attention fast path.
 - A saved state is about 47 KB per token on Qwen4 (1.4 GB for a 30k-token conversation). Saving takes about 0.3 s and restoring about 0.2 s from an internal SSD.
+- Keep llama-server's in-memory prompt cache (`--cache-ram`, 8 GB by default) for interactive use: it restores a conversation after a side request (an agent's title, vision or summary call) takes the slot. `--cache-ram 0` only suits one-off benchmarks where no conversation repeats.
+
+#### With an agent that compacts its own history
+
+Agent frameworks often summarize old turns with an extra LLM call when the history passes a threshold. In front of a large local model that call can take minutes (Hermes's summary of a ~12k-token span took about 4 minutes on Qwen4 with thinking on), and it rewrites the history, which also invalidates the prompt cache. Let Coldpage do the bounding instead:
+
+- Turn off the agent's own compaction.
+- Set the agent's context length well above Coldpage's hard limit, so it never refuses or trims a long history; Coldpage keeps what reaches the model under its limit.
+
+For Hermes (`~/.hermes/config.yaml`):
+
+```yaml
+model:
+  base_url: "http://localhost:11435/v1"   # the Coldpage proxy
+  context_length: 262144
+compression:
+  enabled: false
+```
 
 ### Use the built-in AST code outliner (CLI or MCP)
 
@@ -236,7 +254,7 @@ Qwen4-35B-A3B (Unsloth `UD-Q4_K_XL`, MTP on) on `llama-server` b12977, Apple M4 
 
 **Don't use it when:**
 - You're calling cloud frontier APIs (Claude, GPT, Gemini) where native 200k–1M prompt caching is already fast and cheap.
-- Your whole session fits comfortably in VRAM and runs fast — when `full` fits, `full` is still the gold standard for multi-step coding tasks.
+- Your whole session fits comfortably in VRAM and runs fast — when `full` fits, `full` is still better for multi-step coding tasks.
 - You keep one long conversation warm on a hybrid model such as Qwen4 in llama-server: after the first question, full context was cheaper per turn than Coldpage's prompt rewriting (section 5).
 - You need persistent cross-session personal memory across weeks of separate chats (use Mem0 or Letta for that; Coldpage manages in-session context).
 - Your queries rely heavily on zero-overlap synonyms (pure BM25 trades semantic embedding recall for zero VRAM and ~0.2 s CPU).

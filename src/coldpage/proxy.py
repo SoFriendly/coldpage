@@ -356,6 +356,10 @@ def create_proxy_server(
                 conn.close()
 
     server = ThreadingHTTPServer((listen_host, listen_port), Handler)
+    # Non-daemon handler threads: server_close() waits for in-flight requests (including long
+    # streamed generations) instead of cutting them off when the proxy stops or reloads.
+    server.daemon_threads = False
+    server.block_on_close = True
     server.coldpage_engine = engine
     server.coldpage_stats = stats
     return server
