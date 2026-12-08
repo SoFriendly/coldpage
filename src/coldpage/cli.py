@@ -73,12 +73,13 @@ def main():
     )
     proxy.add_argument(
         "--preset",
-        choices=["default", "agent", "hermes", "hybrid"],
+        choices=["default", "agent", "hermes", "hybrid", "splash"],
         default="default",
         help="budget preset: default (chat: 8.5k/3.8k/12k, epistemic off); agent (coding-agent tool loops "
         "with large system/tool envelopes: 28k/6k/38k, epistemic on; alias: hermes); hybrid (hybrid "
-        "linear-attention models with a small KV cache, e.g. Qwen3.5+/Qwen4: 48k/20k/64k, reasoning dropped "
-        "from Zone 2, epistemic off unless --epistemic)",
+        "linear-attention models with a small KV cache, e.g. Qwen3.5+/Qwen4: 48k/20k/64k, prefix-stable "
+        "Zone 2 with sticky recall and dropped reasoning); splash (Splash + 1M hybrid block-sparse models "
+        "with large in-RAM KV: 96k/32k/120k, prefix-stable Zone 2 with sticky recall and dropped reasoning)",
     )
     proxy.add_argument(
         "--soft-limit",
@@ -241,6 +242,14 @@ def main():
                     recall_budget=4000,
                     keep_recent=8,
                 ),
+                "splash": dict(
+                    soft_limit=96000,
+                    target_limit=32000,
+                    hard_limit=120000,
+                    epoch_budget=3000,
+                    recall_budget=6000,
+                    keep_recent=6,
+                ),
             }
             cfg = presets[args.preset].copy()
             for field in cfg:
@@ -250,7 +259,7 @@ def main():
 
             if args.mode == "vm":
                 is_agent = args.preset in ("agent", "hermes")
-                is_hybrid = args.preset == "hybrid"
+                is_prefix_stable = args.preset in ("hybrid", "splash")
                 router = VMRouter(
                     epoch_trigger=cfg["soft_limit"],
                     working_target=cfg["target_limit"],
@@ -260,8 +269,9 @@ def main():
                     keep_recent=cfg["keep_recent"],
                     measure=measure,
                     epistemic=is_agent if args.epistemic is None else args.epistemic,
-                    sticky_recall=bool(args.sticky_recall),
-                    zone2_thinking=args.zone2_thinking or ("drop" if is_hybrid else "last"),
+                    sticky_recall=is_prefix_stable if args.sticky_recall is None else args.sticky_recall,
+                    freeze_zone2=is_prefix_stable,
+                    zone2_thinking=args.zone2_thinking or ("drop" if is_prefix_stable else "last"),
                 )
                 httpd = create_proxy_server(
                     listen_host=args.host,

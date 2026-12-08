@@ -592,6 +592,7 @@ class ContextVirtualMemory:
         epistemic: bool = False,
         supersession_hint: bool = True,
         sticky_recall: bool = False,
+        freeze_zone2: bool = False,
         zone2_thinking: str = "last",
     ) -> None:
         # Default (epistemic=False): stable-prefix paging + Zone 3 chronological recall only;
@@ -606,6 +607,10 @@ class ContextVirtualMemory:
         # a saved checkpoint, so a prompt that changes mid-way forces Zone 2 to be re-processed.
         # Off by default: on plain-attention models the rewrite costs little and recall stays leaner.
         self.sticky_recall = sticky_recall
+        # freeze_zone2=True prevents retroactive in-place tool output compaction inside Zone 2 so
+        # already-sent messages stay byte-identical (100% KV prefix cache reuse) until evicted at an
+        # epoch boundary.
+        self.freeze_zone2 = freeze_zone2
         # zone2_thinking: "last" strips reasoning from all but the newest Zone 2 message (default);
         # "drop" strips it everywhere so a message never changes after it is first sent;
         # "keep" keeps all reasoning.
@@ -815,7 +820,8 @@ class ContextVirtualMemory:
                 msg["content"] = self._sticky[idx][0]
             prev = raw_messages[idx - 1] if idx > 0 else None
             # Keep last 2 turns completely verbatim; compress giant tool payloads older than that
-            if idx < end - 2 and _is_tool_like(msg, prev):
+            # unless freeze_zone2 is enabled (which preserves byte-exact KV prefixes until epoch commit).
+            if not self.freeze_zone2 and idx < end - 2 and _is_tool_like(msg, prev):
                 raw_c = msg.get("content")
                 if isinstance(raw_c, str) and len(raw_c.encode("utf-8")) > self.tool_compact_bytes * 2:
                     kind, target = _extract_tool_target(msg, prev)
@@ -876,42 +882,51 @@ class ContextVirtualMemory:
         tail = [current_query_msg] if current_query_msg is not None else []
         provisional_tokens = self._tokens(zone1 + zone2 + tail, tools)
 
-        if provisional_tokens > self.epoch_trigger and (working_end - self._working_start) > self.keep_recent:
-            # Close an epoch covering oldest turns in Zone 2 until Zone 2 fits <= working_target
+        if provisional_tokens > self.epoch_trigger and working_end > self._working_start:
+            # Close an epoch covering oldest turns in Zone 2 until Zone 2 + current query fits
+            # <= working_target. Prefer preserving keep_recent messages, but if large turns still
+            # exceed working_target (which would cause every-turn epoch thrashing and KV prefix
+            # busting), allow evicting all older Zone 2 turns since the current turn stays verbatim.
             max_evict_end = max(self._working_start, working_end - self.keep_recent)
+            hard_evict_end = working_end if self.freeze_zone2 else max(self._working_start, working_end - 2)
             evict_end = self._working_start
-            while evict_end < max_evict_end:
-                next_end = evict_end + 1
-                # Never split an assistant tool call from its tool replies
-                while next_end < working_end and _is_tool_like(messages[next_end], messages[next_end - 1]):
-                    next_end += 1
-                if next_end > working_end:
-                    break
-                evict_end = next_end
-                rem_zone2 = self._sanitize_working(messages, evict_end, working_end)
-                if self._tokens(rem_zone2) <= self.working_target:
+            rem_tokens = self._tokens(zone2 + tail)
+            for cap in (max_evict_end, hard_evict_end):
+                while evict_end < cap and rem_tokens > self.working_target:
+                    next_end = evict_end + 1
+                    # Never split an assistant tool call from its tool replies
+                    while next_end < working_end and _is_tool_like(messages[next_end], messages[next_end - 1]):
+                        next_end += 1
+                    if next_end > working_end:
+                        break
+                    evict_end = next_end
+                    rem_zone2 = self._sanitize_working(messages, evict_end, working_end)
+                    rem_tokens = self._tokens(rem_zone2 + tail)
+                if rem_tokens <= self.working_target:
                     break
 
-            if evict_end < max_evict_end and messages[evict_end].get("role") == "assistant":
+            effective_cap = hard_evict_end if evict_end > max_evict_end else max_evict_end
+            if evict_end < effective_cap and messages[evict_end].get("role") == "assistant":
                 # Prefer landing Zone 2 on a user boundary so templates stay alternating.
                 candidate_end = evict_end + 1
                 while candidate_end < working_end and _is_tool_like(
                     messages[candidate_end], messages[candidate_end - 1]
                 ):
                     candidate_end += 1
-                if candidate_end <= max_evict_end:
+                if candidate_end <= effective_cap:
                     evict_end = candidate_end
 
             # Strict OpenAI/Ollama invariant: Zone 2 must NEVER start with an orphaned role="tool" message.
-            while evict_end < working_end and messages[evict_end].get("role") == "tool":
-                evict_end += 1
-            if evict_end >= working_end:
-                # Step back before the assistant message that issued those tool_calls.
-                evict_end = max(self._working_start, working_end - self.keep_recent)
-                while evict_end > self._working_start and messages[evict_end].get("role") == "tool":
-                    evict_end -= 1
-                if evict_end > self._working_start and messages[evict_end - 1].get("tool_calls"):
-                    evict_end -= 1
+            if evict_end < working_end and messages[evict_end].get("role") == "tool":
+                while evict_end < working_end and messages[evict_end].get("role") == "tool":
+                    evict_end += 1
+                if evict_end >= working_end:
+                    # Step back before the assistant message that issued those tool_calls.
+                    evict_end = max(self._working_start, working_end - self.keep_recent)
+                    while evict_end > self._working_start and messages[evict_end].get("role") == "tool":
+                        evict_end -= 1
+                    if evict_end > self._working_start and messages[evict_end - 1].get("tool_calls"):
+                        evict_end -= 1
 
             if evict_end > self._working_start:
                 self._epoch_seq += 1

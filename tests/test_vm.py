@@ -354,3 +354,42 @@ class ContextVirtualMemoryTests(unittest.TestCase):
         user_content = payload["messages"][-1]["content"]
         self.assertIsInstance(user_content, list)
         self.assertTrue(any(p.get("type") == "image_url" and p["image_url"]["url"] == img_url for p in user_content))
+
+    def test_splash_prefix_stability_no_thrashing_with_large_turns(self):
+        # Repro of large 4k-token turns exceeding keep_recent budget:
+        # Must NOT thrash/commit on consecutive turns and must keep sent prefix byte-exact between epochs.
+        vm = ContextVirtualMemory(
+            epoch_trigger=12000,
+            working_target=4000,
+            hard_limit=18000,
+            recall_budget=1500,
+            keep_recent=8,
+            sticky_recall=True,
+            freeze_zone2=True,
+            zone2_thinking="drop",
+        )
+        messages = [{"role": "system", "content": "You are a concise assistant."}]
+        prev_msgs = None
+        epoch_turns = []
+        for t in range(1, 13):
+            blob = " ".join(f"log_{t:02d}_entry_{i:04d}=val_{(i * t) % 997}" for i in range(600))
+            if t == 2:
+                user_text = f"DECISION: Deploy release v4.9.2 to us-west-2.\n{blob}"
+            else:
+                user_text = f"Batch {t}:\n{blob}"
+            messages.append({"role": "user", "content": user_text})
+            asm = vm.assemble(messages)
+            if asm.epoch_committed:
+                epoch_turns.append(t)
+            elif prev_msgs is not None:
+                # On every non-epoch turn, every previously sent message must remain 100% byte-identical!
+                self.assertEqual(asm.messages[: len(prev_msgs)], prev_msgs)
+            prev_msgs = [dict(m) for m in asm.messages]
+            messages.append({"role": "assistant", "content": f"Ack batch {t}."})
+        # Must have committed at least once, and NEVER on consecutive turns (no thrashing!)
+        self.assertGreaterEqual(len(epoch_turns), 2)
+        for a, b in zip(epoch_turns, epoch_turns[1:]):
+            self.assertGreaterEqual(b - a, 2, f"Consecutive epoch thrashing on turns {a} and {b}")
+        # Turn 2 decision must be present in the assembled prompt (either sticky-recalled in Zone 2 or recalled in Zone 3)
+        final = vm.assemble(messages + [{"role": "user", "content": "Where did we decide to deploy release v4.9.2?"}])
+        self.assertTrue(any("us-west-2" in str(m.get("content", "")) for m in final.messages))
