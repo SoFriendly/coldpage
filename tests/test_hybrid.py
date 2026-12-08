@@ -88,6 +88,30 @@ class HybridModeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             ContextVirtualMemory(zone2_thinking="sometimes")
 
+    def test_reasoning_field_is_counted_and_dropped(self):
+        # Hermes and other OpenRouter-style clients send thinking as `reasoning`, which Splash renders
+        # into the prompt. It must be counted like reasoning_content and dropped in drop mode.
+        from coldpage.session import estimate_request_tokens
+
+        plain = [{"role": "assistant", "content": "ok"}]
+        with_reasoning = [{"role": "assistant", "content": "ok", "reasoning": "step " * 2000}]
+        self.assertGreater(estimate_request_tokens(with_reasoning), estimate_request_tokens(plain) + 2000)
+
+        vm = ContextVirtualMemory(epoch_trigger=100000, working_target=50000, hard_limit=120000, zone2_thinking="drop")
+        messages = [{"role": "system", "content": "sys"}]
+        for i in range(6):
+            messages.append({"role": "user", "content": f"q{i}"})
+            messages.append({"role": "assistant", "content": f"a{i}", "reasoning": f"long thought {i} " * 50})
+        messages.append({"role": "user", "content": "next"})
+        asm = vm.assemble(messages)
+        self.assertFalse(any("reasoning" in m for m in asm.messages))
+
+    def test_calibration_corrects_for_unseen_prompt_text(self):
+        vm = ContextVirtualMemory()
+        msgs = [{"role": "user", "content": "a" * 35000}]
+        vm.calibrate(msgs, None, provider_prompt_tokens=30000)
+        self.assertLess(vm.bytes_per_token, 2.5)
+
 
 if __name__ == "__main__":
     unittest.main()

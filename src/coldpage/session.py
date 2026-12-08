@@ -12,6 +12,10 @@ from .outline import python_scopes, render
 
 # Default heuristic calibrated for code-heavy prompts when no HF tokenizer is supplied.
 DEFAULT_BYTES_PER_TOKEN = 3.5
+# Message fields that carry a model's thinking. Servers differ: llama.cpp/vLLM use reasoning_content,
+# OpenRouter-style clients (Hermes among them) send reasoning, Ollama uses thinking. Splash accepts
+# reasoning as a fallback for reasoning_content, so all three reach the prompt and must be counted and stripped.
+REASONING_KEYS = ("thinking", "reasoning_content", "reasoning")
 LEDGER_MARKER = "[FRONTIER SESSION LEDGER — compacted earlier turns]"
 
 FILE_LINE_RE = re.compile(r"(?m)^(\d+):\s(.*)$")
@@ -77,10 +81,9 @@ def estimate_tokens(text, bytes_per_token=DEFAULT_BYTES_PER_TOKEN):
 
 def _message_text_size(msg):
     parts = [str(msg.get("role", "")), content_to_text(msg.get("content"))]
-    if msg.get("thinking"):
-        parts.append(str(msg["thinking"]))
-    if msg.get("reasoning_content"):
-        parts.append(str(msg["reasoning_content"]))
+    for key in REASONING_KEYS:
+        if msg.get(key):
+            parts.append(str(msg[key]))
     if msg.get("tool_calls"):
         parts.append(json.dumps(msg["tool_calls"], ensure_ascii=False))
     return "\n".join(parts)
@@ -331,8 +334,9 @@ class SessionCompactor:
             total_bytes += len(json.dumps(tools, ensure_ascii=False).encode("utf-8"))
         if total_bytes > 500:
             observed = total_bytes / provider_prompt_tokens
-            # Smooth update clamped to reasonable range [1.5, 6.0]
-            observed = max(1.5, min(6.0, observed))
+            # Smooth update clamped to [1.0, 6.0]; the floor sits low enough to absorb prompt text
+            # the estimator does not see (chat-template overhead, unknown message fields).
+            observed = max(1.0, min(6.0, observed))
             self.bytes_per_token = 0.5 * self.bytes_per_token + 0.5 * observed
 
     def _tokens(self, messages, tools=None):
@@ -457,8 +461,8 @@ class SessionCompactor:
         # Stage 0: Strip older reasoning/thinking blocks outside the final message.
         stage = 1
         for i in range(lead_end, max(lead_end, len(working) - 1)):
-            working[i].pop("thinking", None)
-            working[i].pop("reasoning_content", None)
+            for key in REASONING_KEYS:
+                working[i].pop(key, None)
 
         if self._tokens(working, tools) <= self.target_limit:
             est_after = self._tokens(working, tools)

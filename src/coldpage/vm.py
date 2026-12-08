@@ -21,6 +21,8 @@ from dataclasses import dataclass
 from .focus import terms as focus_terms
 from .session import (
     DEFAULT_BYTES_PER_TOKEN,
+    REASONING_KEYS,
+    _message_text_size,
     _compact_tool_output,
     _excerpt,
     _extract_tool_target,
@@ -676,11 +678,13 @@ class ContextVirtualMemory:
     def calibrate(self, messages: list[dict], tools, provider_prompt_tokens: int) -> None:
         if self.measure is not None or provider_prompt_tokens <= 0:
             return
-        total_bytes = sum(len(json.dumps(m, ensure_ascii=False).encode("utf-8")) for m in messages)
+        # Measure the same bytes the estimator counts, so a field it misses (one the server still
+        # renders into the prompt) lowers bytes_per_token and raises later estimates to match.
+        total_bytes = sum(len(_message_text_size(m).encode("utf-8")) for m in messages)
         if tools:
             total_bytes += len(json.dumps(tools, ensure_ascii=False).encode("utf-8"))
         if total_bytes > 500:
-            observed = max(1.5, min(6.0, total_bytes / provider_prompt_tokens))
+            observed = max(1.0, min(6.0, total_bytes / provider_prompt_tokens))
             self.bytes_per_token = 0.5 * self.bytes_per_token + 0.5 * observed
 
     def _archive_turn(self, turn_index: int, msg: dict, prev_msg: dict | None) -> Page:
@@ -814,8 +818,8 @@ class ContextVirtualMemory:
         for idx in range(start, end):
             msg = copy.deepcopy(raw_messages[idx])
             if self.zone2_thinking == "drop" or (self.zone2_thinking == "last" and idx < end - 1):
-                msg.pop("thinking", None)
-                msg.pop("reasoning_content", None)
+                for key in REASONING_KEYS:
+                    msg.pop(key, None)
             if idx in self._sticky and msg.get("role") == "user":
                 msg["content"] = self._sticky[idx][0]
             prev = raw_messages[idx - 1] if idx > 0 else None
