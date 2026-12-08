@@ -393,3 +393,26 @@ class ContextVirtualMemoryTests(unittest.TestCase):
         # Turn 2 decision must be present in the assembled prompt (either sticky-recalled in Zone 2 or recalled in Zone 3)
         final = vm.assemble(messages + [{"role": "user", "content": "Where did we decide to deploy release v4.9.2?"}])
         self.assertTrue(any("us-west-2" in str(m.get("content", "")) for m in final.messages))
+
+
+class ToolLoopUserTurnTests(unittest.TestCase):
+    def test_tool_loop_eviction_keeps_a_user_turn(self):
+        # Splash rejects prompts with no user message; a long tool loop must not evict the only one.
+        for freeze in (False, True):
+            vm = ContextVirtualMemory(
+                epoch_trigger=2000, working_target=800, hard_limit=4000, keep_recent=6, freeze_zone2=freeze
+            )
+            msgs = [{"role": "system", "content": "sys"}, {"role": "user", "content": "fix the bug please"}]
+            for i in range(40):
+                msgs.append({
+                    "role": "assistant",
+                    "content": "",
+                    "tool_calls": [{"id": f"c{i}", "type": "function", "function": {"name": "read", "arguments": "{}"}}],
+                })
+                msgs.append({"role": "tool", "tool_call_id": f"c{i}", "content": "x" * 600})
+                out = vm.assemble(msgs).messages
+                roles = [m["role"] for m in out]
+                assert "user" in roles, (freeze, i, roles)
+                assert out[roles.index("user")]["content"] == "fix the bug please"
+                assert roles[roles.index("user") + 1] != "tool"
+            assert vm.epochs or vm._working_start > 1

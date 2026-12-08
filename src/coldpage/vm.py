@@ -1033,6 +1033,17 @@ class ContextVirtualMemory:
                         )
             zone3 = [current_query_msg]
 
+        # Templates/servers (e.g. Splash) reject prompts with no user turn. In a long tool loop the
+        # only user message is the task prompt, which an epoch may evict; re-pin it ahead of Zone 2.
+        if not any(m.get("role") == "user" for m in zone2 + zone3):
+            for idx in range(self._working_start - 1, lead_end - 1, -1):
+                if messages[idx].get("role") == "user":
+                    pinned = copy.deepcopy(messages[idx])
+                    for key in REASONING_KEYS:
+                        pinned.pop(key, None)
+                    zone2 = [pinned] + zone2
+                    break
+
         assembled = zone1 + zone2 + zone3
 
         # Hard safety bound: trim oversized Zone 2 tool outputs if a single turn pushed over hard_limit
